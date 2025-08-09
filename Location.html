@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>تحديد الموقع</title>
+  <meta charset="UTF-8" />
+</head>
+<body>
+  <h2>اضغط الزر لمشاركة موقعك</h2>
+  <button onclick="getLocation()">شارك موقعي</button>
+  <p id="status"></p>
+  <p id="location"></p>
+
+  <script>
+    function getLocation() {
+      const status = document.getElementById('status');
+      const locationP = document.getElementById('location');
+
+      if (!navigator.geolocation) {
+        status.textContent = 'المتصفح لا يدعم تحديد الموقع.';
+        return;
+      }
+
+      status.textContent = 'جاري طلب الموقع...';
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          status.textContent = 'تم الحصول على الموقع!';
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          locationP.textContent = `خط العرض: ${lat}, خط الطول: ${lon}`;
+        },
+        () => {
+          status.textContent = 'رفض المستخدم مشاركة الموقع أو حدث خطأ.';
+        }
+      );
+    }
+  </script>
+</body>
+</html>
